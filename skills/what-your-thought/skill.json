@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "what-your-thought",
+  "version": "1.0.0",
+  "displayName": "What Your Thought",
+  "description": "Turns a rough or scattered thought into a clear, actionable super prompt, then carries out that prompt in the current conversation.",
+  "entrypoint": "SKILL.md",
+  "language": "id",
+  "tags": [
+    "prompt-engineering",
+    "clarification",
+    "humanizer",
+    "anti-slop",
+    "agent-skill"
+  ],
+  "capabilities": [
+    "ask-exactly-five-clarifying-questions",
+    "synthesize-user-intent",
+    "generate-portable-super-prompt",
+    "execute-the-resulting-task"
+  ],
+  "requirements": [],
+  "notes": "The interoperable skill instructions live in SKILL.md. This JSON file is optional metadata for tooling and is not required or automatically read by every agent."
+}

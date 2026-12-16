@@ -1,1 +1,45 @@
-# what-your-though
+# What Your Thought
+
+Skill untuk mengubah pikiran mentah, ide acak, atau kebutuhan yang belum jelas menjadi **super prompt yang siap dikerjakan oleh AI/agent**. Skill ini memandu percakapan dengan tepat lima pertanyaan, menyusun konteks dan batasan, lalu langsung melanjutkan pekerjaan berdasarkan prompt final.
+
+## Isi repo
+
+- [`skills/what-your-thought/SKILL.md`](skills/what-your-thought/SKILL.md) — definisi skill dan alur agent.
+- [`skills/what-your-thought/skill.json`](skills/what-your-thought/skill.json) — metadata JSON opsional untuk tooling; bukan format wajib universal.
+- [`examples/`](examples/) — contoh input dan hasil.
+
+## Cara memasang
+
+Dari root repo, jalankan Python 3:
+
+```bash
+# Pasang untuk user saat ini di lokasi skill Claude Code, Codex, OpenCode, dan Hermes
+python3 skills/install.py
+
+# Pasang hanya untuk satu agent
+python3 skills/install.py --agent claude
+python3 skills/install.py --agent codex
+python3 skills/install.py --agent opencode
+python3 skills/install.py --agent hermes
+
+# Pasang di project saat ini, bukan direktori user
+python3 skills/install.py --scope project
+
+# Perbarui instalasi yang sudah ada
+python3 skills/install.py --agent all --force
+```
+
+Installer menyalin folder skill lengkap ke direktori konvensional: Claude Code `~/.claude/skills/`, Codex `~/.agents/skills/`, OpenCode `~/.config/opencode/skill/`, dan Hermes `~/.hermes/skills/`. Untuk project-scope, direktori target adalah `.claude/skills/`, `.agents/skills/`, `.opencode/skill/`, dan `.hermes/skills/` di direktori kerja saat ini. Jalankan dengan `--help` untuk opsi.
+
+Skill memakai `SKILL.md` sebagai instruksi utama, format Agent Skills yang diadopsi oleh sejumlah agent. Ini memberi satu paket instruksi lintas-agent, tetapi bukan jaminan bahwa setiap produk/versi memuatnya otomatis atau bahwa nama pemanggilannya sama. Ikuti juga dokumentasi agent yang kamu gunakan; beberapa mungkin membutuhkan pengaktifan/restart atau konfigurasi tambahan. File `skill.json` hanya metadata opsional buatan repo ini—bukan format universal dan biasanya tidak dibaca otomatis.
+
+Skill ini tidak bergantung pada skill eksternal. Humanizer dan anti-slop sudah menjadi bagian dari instruksi: hasil harus spesifik, alami, ringkas, tidak mengada-ada, dan bebas jargon atau kalimat pengisi. Jika platform menyediakan skill humanizer/anti-slop terpisah, skill tersebut boleh digunakan sebagai pemeriksaan akhir, tanpa mengganti fakta atau maksud pengguna.
+
+## Alur singkat
+
+1. Pengguna menyampaikan pikiran mentah (boleh berantakan atau belum lengkap).
+2. Agent mengajukan **lima pertanyaan** dalam satu giliran.
+3. Setelah jawaban masuk, agent merangkum maksud dan membuat super prompt.
+4. Agent langsung mengerjakan pokok bahasan berdasarkan super prompt itu; bukan berhenti di prompt saja.
+
+Lima pertanyaan adalah kerangka umum, bukan formulir kaku. Agent menyesuaikan bahasa dan fokus pertanyaan dengan konteks. Jika jawaban tidak diketahui, agent boleh membuat asumsi berisiko rendah, menyatakannya secara singkat, dan tetap melanjutkan. Untuk tindakan berisiko tinggi atau berdampak eksternal, agent tetap wajib meminta konfirmasi sesuai kebijakan dan kemampuan platform.
