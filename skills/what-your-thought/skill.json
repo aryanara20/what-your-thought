@@ -17,6 +17,8 @@
     "ask-exactly-five-clarifying-questions",
     "synthesize-user-intent",
     "generate-portable-super-prompt",
+    "discover-relevant-github-agent-skills",
+    "request-time-bounded-installation-approval",
     "execute-the-resulting-task"
   ],
   "requirements": [],

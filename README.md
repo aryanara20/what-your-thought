@@ -6,6 +6,7 @@ Skill untuk mengubah pikiran mentah, ide acak, atau kebutuhan yang belum jelas m
 
 - [`skills/what-your-thought/SKILL.md`](skills/what-your-thought/SKILL.md) — definisi skill dan alur agent.
 - [`skills/what-your-thought/skill.json`](skills/what-your-thought/skill.json) — metadata JSON opsional untuk tooling; bukan format wajib universal.
+- [`skills/what-your-thought/references/github-skill-discovery.md`](skills/what-your-thought/references/github-skill-discovery.md) — pencarian skill GitHub, rekomendasi awal, approval 60 detik, dan aturan instalasi aman.
 - [`examples/`](examples/) — contoh input dan hasil.
 
 ## Cara memasang
@@ -33,7 +34,9 @@ Installer menyalin folder skill lengkap ke direktori konvensional: Claude Code `
 
 Skill memakai `SKILL.md` sebagai instruksi utama, format Agent Skills yang diadopsi oleh sejumlah agent. Ini memberi satu paket instruksi lintas-agent, tetapi bukan jaminan bahwa setiap produk/versi memuatnya otomatis atau bahwa nama pemanggilannya sama. Ikuti juga dokumentasi agent yang kamu gunakan; beberapa mungkin membutuhkan pengaktifan/restart atau konfigurasi tambahan. File `skill.json` hanya metadata opsional buatan repo ini—bukan format universal dan biasanya tidak dibaca otomatis.
 
-Skill ini tidak bergantung pada skill eksternal. Humanizer dan anti-slop sudah menjadi bagian dari instruksi: hasil harus spesifik, alami, ringkas, tidak mengada-ada, dan bebas jargon atau kalimat pengisi. Jika platform menyediakan skill humanizer/anti-slop terpisah, skill tersebut boleh digunakan sebagai pemeriksaan akhir, tanpa mengganti fakta atau maksud pengguna.
+Skill ini tidak bergantung pada skill eksternal. Humanizer dan anti-slop sudah menjadi bagian dari instruksi: hasil harus spesifik, alami, ringkas, tidak mengada-ada, dan bebas jargon atau kalimat pengisi. Setelah super prompt disusun, skill mencari kandidat skill GitHub yang relevan, memverifikasi repo dan instruksi yang tersedia, lalu menambahkan kandidat yang cocok sebagai opsi bersyarat di prompt. Instalasi selalu opsional dan memerlukan persetujuan eksplisit untuk skill serta scope yang disebutkan. Batas persetujuan default 60 detik; jika runtime tidak dapat mengukur timer dengan andal, skill tidak menunggu atau mengklaim approval kedaluwarsa—ia lanjut tanpa instalasi.
+
+Kandidat awal yang harus dicek ulang saat digunakan: [`obra/superpowers`](https://github.com/obra/superpowers) untuk workflow pengembangan software dan [`miqdadbadjuber/anti-slop`](https://github.com/miqdadbadjuber/anti-slop) untuk mengurangi hasil AI generik, terutama UI/teks/kode. Ini hanya titik awal, bukan dependency otomatis; istilah seperti “anti0slop” tetap perlu dicari persis agar tidak salah mengira repo.
 
 ## Alur singkat
 
