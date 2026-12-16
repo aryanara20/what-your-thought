@@ -17,12 +17,14 @@ USER_DIRS = {
     "codex": Path.home() / ".agents" / "skills",
     "opencode": Path.home() / ".config" / "opencode" / "skill",
     "hermes": Path.home() / ".hermes" / "skills",
+    "muse": Path.home() / "workspace" / "custom-skills",
 }
 PROJECT_DIRS = {
     "claude": Path(".claude") / "skills",
     "codex": Path(".agents") / "skills",
     "opencode": Path(".opencode") / "skill",
     "hermes": Path(".hermes") / "skills",
+    "muse": Path("workspace") / "custom-skills",
 }
 
 

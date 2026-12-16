@@ -6,6 +6,8 @@ Skill untuk mengubah pikiran mentah, ide acak, atau kebutuhan yang belum jelas m
 
 - [`skills/what-your-thought/SKILL.md`](skills/what-your-thought/SKILL.md) — definisi skill dan alur agent.
 - [`skills/what-your-thought/skill.json`](skills/what-your-thought/skill.json) — metadata JSON opsional untuk tooling; bukan format wajib universal.
+- [`skills/what-your-thought/skill.yaml`](skills/what-your-thought/skill.yaml) — metadata untuk Muse agar skill ditemukan lewat pencarian skill.
+- [`LICENSE`](LICENSE) — lisensi MIT.
 - [`skills/what-your-thought/references/github-skill-discovery.md`](skills/what-your-thought/references/github-skill-discovery.md) — pencarian skill GitHub, rekomendasi awal, approval 60 detik, dan aturan instalasi aman.
 - [`examples/`](examples/) — contoh input dan hasil.
 
@@ -14,7 +16,7 @@ Skill untuk mengubah pikiran mentah, ide acak, atau kebutuhan yang belum jelas m
 Dari root repo, jalankan Python 3:
 
 ```bash
-# Pasang untuk user saat ini di lokasi skill Claude Code, Codex, OpenCode, dan Hermes
+# Pasang untuk user saat ini di lokasi skill Claude Code, Codex, OpenCode, Hermes, dan Muse
 python3 skills/install.py
 
 # Pasang hanya untuk satu agent
@@ -22,6 +24,7 @@ python3 skills/install.py --agent claude
 python3 skills/install.py --agent codex
 python3 skills/install.py --agent opencode
 python3 skills/install.py --agent hermes
+python3 skills/install.py --agent muse
 
 # Pasang di project saat ini, bukan direktori user
 python3 skills/install.py --scope project
@@ -30,7 +33,7 @@ python3 skills/install.py --scope project
 python3 skills/install.py --agent all --force
 ```
 
-Installer menyalin folder skill lengkap ke direktori konvensional: Claude Code `~/.claude/skills/`, Codex `~/.agents/skills/`, OpenCode `~/.config/opencode/skill/`, dan Hermes `~/.hermes/skills/`. Untuk project-scope, direktori target adalah `.claude/skills/`, `.agents/skills/`, `.opencode/skill/`, dan `.hermes/skills/` di direktori kerja saat ini. Jalankan dengan `--help` untuk opsi.
+Installer menyalin folder skill lengkap ke direktori konvensional: Claude Code `~/.claude/skills/`, Codex `~/.agents/skills/`, OpenCode `~/.config/opencode/skill/`, Hermes `~/.hermes/skills/`, dan Muse `~/workspace/custom-skills/`. Untuk project-scope, direktori target adalah `.claude/skills/`, `.agents/skills/`, `.opencode/skill/`, `.hermes/skills/`, dan `workspace/custom-skills/` di direktori kerja saat ini. Jalankan dengan `--help` untuk opsi.
 
 Skill memakai `SKILL.md` sebagai instruksi utama, format Agent Skills yang diadopsi oleh sejumlah agent. Ini memberi satu paket instruksi lintas-agent, tetapi bukan jaminan bahwa setiap produk/versi memuatnya otomatis atau bahwa nama pemanggilannya sama. Ikuti juga dokumentasi agent yang kamu gunakan; beberapa mungkin membutuhkan pengaktifan/restart atau konfigurasi tambahan. File `skill.json` hanya metadata opsional buatan repo ini—bukan format universal dan biasanya tidak dibaca otomatis.
 

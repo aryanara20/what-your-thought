@@ -1,0 +1,5 @@
+name: "what_your_thought"
+title: "What Your Thought"
+description: "Turn a rough, random, or incomplete thought into a clear super prompt with exactly five questions, then carry out that prompt. Use when the user asks to clarify an idea, structure a request, or says their thought is not yet clear."
+category: "Work and knowledge"
+include_in_prompt: true
